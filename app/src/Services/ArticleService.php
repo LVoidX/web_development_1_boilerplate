@@ -3,12 +3,21 @@
 namespace App\Services;
 
 use App\Models\Article;
+use App\Repositories\ArticleRepository;
+use App\Repositories\IArticleRepository;
 
 class ArticleService implements IArticleService
 {
+	private IArticleRepository $articleRepository;
+
+	public function __construct()
+	{
+		$this->articleRepository = new ArticleRepository();
+	}
+
 	public function getAll(): array
 	{
-		return [];
+		return $this->articleRepository->getAll();
 	}
 
 	public function get(int $id): ?Article
